@@ -12,6 +12,12 @@ const {
   modified = '3 ottobre 2026',
   noindex = false
 } = source;
+const months = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function iso(value) {
+  const match = /^(\d{1,2})\s+(\w+)\s+(\d{4})$/.exec(value ?? '');
+  if (!match || !months.includes(match[2])) return undefined;
+  return `${match[3]}-${String(months.indexOf(match[2])+1).padStart(2,'0')}-${match[1].padStart(2,'0')}`;
+}
 ---
 
 <BaseLayout
@@ -20,6 +26,9 @@ const {
   canonical={canonical}
   noindex={noindex}
   ogType="article"
+  articleSchema={{ headline: h1 }}
+  publishedISO={iso(source.published)}
+  modifiedISO={iso(source.modified)}
 >
   <section class="article-hero">
     <div class="container">

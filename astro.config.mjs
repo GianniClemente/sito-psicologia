@@ -11,9 +11,11 @@ const excludedPaths = new Set([
 
 export default defineConfig({
   site: 'https://dottclemente.it',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !excludedPaths.has(new URL(page).pathname)
+      filter: (page) => !excludedPaths.has(new URL(page).pathname) && !excludedPaths.has(new URL(page).pathname.replace(/\/$/, '') + '/')
     })
   ]
 });
