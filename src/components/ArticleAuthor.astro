@@ -1,0 +1,10 @@
+---
+const { related = [] } = Astro.props;
+---
+<aside class="article-shell" aria-label="Autore e approfondimenti">
+  <hr />
+  <h2>Autore</h2>
+  <p><strong>Dott. Gianni Clemente, psicologo</strong>. Iscritto all’Albo degli Psicologi del Piemonte dal 2016. Si occupa di studio e ricerca in campo psicoanalitico, con particolare interesse per la pulsione di morte e i rapporti tra psicologia, psicoanalisi e genetica.</p>
+  <p><a href="/#chi-sono">Profilo dell’autore</a> · <a href="https://ordinepsicologi.piemonte.it/albo-vista/?id=2428">Iscrizione all’Albo</a></p>
+  {related.length > 0 && <nav aria-label="Approfondimenti correlati"><h2>Approfondimenti correlati</h2><ul>{related.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>}
+</aside>

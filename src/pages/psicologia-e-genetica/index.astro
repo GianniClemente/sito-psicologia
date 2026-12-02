@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const items = [["/psicologia-e-genetica/estroversione-e-geni/","Estroversione e geni"],["/psicologia-e-genetica/nevroticismo-e-geni/","Nevroticismo e geni"],["/psicologia-e-genetica/amicalita-e-geni/","Amicalità e geni"],["/psicologia-e-genetica/coscienziosita-e-geni/","Coscienziosità e geni"],["/psicologia-e-genetica/apertura-allesperienza-e-geni/","Apertura all’esperienza e geni"]];
+---
+<BaseLayout title="Psicologia e genetica | Dott. Gianni Clemente" description="Quanto contribuiscono le differenze genetiche alla variabilità della personalità? Le ricerche sui Big Five descrivono associazioni statistiche a livello di popolazione, non destini individuali. I cinque approfondimenti distinguono predisposizioni, ambiente ed esperienze." canonical="/psicologia-e-genetica/">
+  <section class="article-hero"><div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> · Psicologia e genetica</div>
+    <h1>Psicologia e genetica</h1>
+    <p class="lead">Quanto contribuiscono le differenze genetiche alla variabilità della personalità? Le ricerche sui Big Five descrivono associazioni statistiche a livello di popolazione, non destini individuali. I cinque approfondimenti distinguono predisposizioni, ambiente ed esperienze.</p>
+  </div></section>
+  <article class="article-shell">
+    <h2>Articoli e approfondimenti</h2>
+    <ul class="topic-links">{items.map(([href,label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    <h2>Altre aree di studio</h2>
+    <ul><li><a href="/ansia/">Ansia</a></li>
+<li><a href="/depressione/">Depressione</a></li>
+<li><a href="/pulsione-di-morte/">Pulsione di morte</a></li>
+<li><a href="/sandor-ferenczi/">Sándor Ferenczi</a></li>
+<li><a href="/psicoanalisi/">Psicoanalisi</a></li>
+<li><a href="/psicoanalisi-e-genetica/">Psicoanalisi e genetica</a></li></ul>
+  </article>
+</BaseLayout>

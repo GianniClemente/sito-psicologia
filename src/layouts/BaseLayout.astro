@@ -1,16 +1,36 @@
 ---
 import '../styles/global.css';
+import ArticleAuthor from '../components/ArticleAuthor.astro';
 
 const {
   title = 'Dott. Gianni Clemente | Psicologo',
   description = 'Pagina personale del Dott. Gianni Clemente, psicologo.',
   canonical,
   noindex = false,
-  ogType = 'website'
+  ogType = 'website',
+  articleSchema = {},
+  publishedISO,
+  modifiedISO
 } = Astro.props;
 
 const siteOrigin = Astro.site ?? new URL('https://dottclemente.it');
-const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteOrigin).toString();
+const canonicalTarget = new URL(canonical ?? Astro.url.pathname, siteOrigin);
+canonicalTarget.search = '';
+canonicalTarget.hash = '';
+canonicalTarget.pathname = canonicalTarget.pathname.replace(/\/+$/, '') + '/';
+const canonicalUrl = canonicalTarget.toString();
+const groups = {"ansia":"Ansia","depressione":"Depressione","pulsione-di-morte":"Pulsione di morte","sandor-ferenczi":"Sándor Ferenczi","psicoanalisi":"Psicoanalisi","psicologia-e-genetica":"Psicologia e genetica","psicoanalisi-e-genetica":"Psicoanalisi e genetica"};
+const parts = canonicalTarget.pathname.split('/').filter(Boolean);
+const group = parts[0];
+const isArticle = parts.length === 2 && !!groups[group] && !noindex;
+const hasOwnSchema = ['psicologia-e-genetica','psicoanalisi-e-genetica'].includes(group);
+const author = { '@type': 'Person', '@id': new URL('/#chi-sono', siteOrigin).href, name: 'Gianni Clemente', jobTitle: 'Psicologo', url: new URL('/#chi-sono', siteOrigin).href, sameAs: ['https://ordinepsicologi.piemonte.it/albo-vista/?id=2428'] };
+const article = { ...articleSchema, '@type': 'Article', headline: articleSchema.headline ?? title, description, inLanguage: 'it-IT', author, mainEntityOfPage: canonicalUrl, ...(publishedISO ? {datePublished: publishedISO} : {}), ...(modifiedISO ? {dateModified: modifiedISO} : {}), articleSection: groups[group] };
+const crumbs = [{name:'Home',item:new URL('/',siteOrigin).href}, {name:groups[group],item:new URL('/'+group+'/',siteOrigin).href}, {name:article.headline,item:canonicalUrl}];
+const graph = { '@context':'https://schema.org', '@graph': [author, ...(isArticle ? [...(!hasOwnSchema ? [article] : []), {'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))}] : [])] };
+const related = ({"psicoanalisi":[1,2,5,6,0],"ansia":[2,1,6,3],"depressione":[1,2,0,3],"psicoanalisi-e-genetica":[3,1,2,4,0],"psicologia-e-genetica":[4,3]}[group] ?? []).map(i=>[["/psicoanalisi/nevrosi-edipo-bergeret/","Nevrosi e complesso di Edipo secondo Bergeret"],["/depressione/nevrosi-e-depressione/","Nevrosi e depressione"],["/ansia/ansia-e-depressione/","Ansia e depressione"],["/psicoanalisi-e-genetica/insonnia/","Insonnia tra psicoanalisi e genetica"],["/psicologia-e-genetica/nevroticismo-e-geni/","Nevroticismo e geni"],["/psicoanalisi/isteria-conversione-bergeret/","Isteria di conversione secondo Bergeret"],["/psicoanalisi/isteria-angoscia-struttura-nevrotica-bergeret/","Isteria d’angoscia secondo Bergeret"]][i]).filter(([href])=>href!==canonicalTarget.pathname).slice(0,4);
+if (isArticle) related.unshift(['/'+group+'/', 'Tutti gli approfondimenti: '+groups[group]]);
+
 ---
 
 <!doctype html>
@@ -23,12 +43,13 @@ const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteOrigin).toStri
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:locale" content="it_IT" />
-    <meta property="og:type" content={ogType} />
+    <meta property="og:type" content={isArticle ? "article" : ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
 
     <title>{title}</title>
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
   </head>
 
   <body>
@@ -49,6 +70,7 @@ const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteOrigin).toStri
 
     <main>
       <slot />
+      {isArticle && <ArticleAuthor related={related} />}
     </main>
 
     <footer>
