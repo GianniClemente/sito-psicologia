@@ -19,7 +19,7 @@ canonicalTarget.search = '';
 canonicalTarget.hash = '';
 canonicalTarget.pathname = canonicalTarget.pathname.replace(/\/+$/, '') + '/';
 const canonicalUrl = canonicalTarget.toString();
-const groups = {"ansia":"Ansia","depressione":"Depressione","pulsione-di-morte":"Pulsione di morte","sandor-ferenczi":"Sándor Ferenczi","psicoanalisi":"Psicoanalisi","psicologia-e-genetica":"Psicologia e genetica","psicoanalisi-e-genetica":"Psicoanalisi e genetica"};
+const groups = {"ansia":"Ansia","depressione":"Depressione","pulsione-di-morte":"Pulsione di morte","sandor-ferenczi":"Sándor Ferenczi","wilfred-bion":"Wilfred Bion","psicoanalisi":"Psicoanalisi","psicologia-e-genetica":"Psicologia e genetica","psicoanalisi-e-genetica":"Psicoanalisi e genetica"};
 const parts = canonicalTarget.pathname.split('/').filter(Boolean);
 const group = parts[0];
 const isArticle = parts.length === 2 && !!groups[group] && !noindex;
@@ -62,6 +62,7 @@ if (isArticle) related.unshift(['/'+group+'/', 'Tutti gli approfondimenti: '+gro
           <a href="/#chi-sono">Chi sono</a>
           <a href="/#tematiche">Tematiche</a>
           <a href="/sandor-ferenczi/">Sándor Ferenczi</a>
+          <a href="/wilfred-bion/">Wilfred Bion</a>
           <a href="/#libri">I miei libri</a>
           <a href="/#contatti">Contatti</a>
         </nav>
