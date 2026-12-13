@@ -19,7 +19,7 @@ canonicalTarget.search = '';
 canonicalTarget.hash = '';
 canonicalTarget.pathname = canonicalTarget.pathname.replace(/\/+$/, '') + '/';
 const canonicalUrl = canonicalTarget.toString();
-const groups = {"ansia":"Ansia","depressione":"Depressione","pulsione-di-morte":"Pulsione di morte","sandor-ferenczi":"Sándor Ferenczi","wilfred-bion":"Wilfred Bion","psicoanalisi":"Psicoanalisi","psicologia-e-genetica":"Psicologia e genetica","psicoanalisi-e-genetica":"Psicoanalisi e genetica"};
+const groups = {"elementi-di-psicoterapia-psicodinamica":"Elementi di psicoterapia psicodinamica","ansia":"Ansia","depressione":"Depressione","pulsione-di-morte":"Pulsione di morte","sandor-ferenczi":"Sándor Ferenczi","wilfred-bion":"Wilfred Bion","psicoanalisi":"Psicoanalisi","psicologia-e-genetica":"Psicologia e genetica","psicoanalisi-e-genetica":"Psicoanalisi e genetica"};
 const parts = canonicalTarget.pathname.split('/').filter(Boolean);
 const group = parts[0];
 const isArticle = parts.length === 2 && !!groups[group] && !noindex;
