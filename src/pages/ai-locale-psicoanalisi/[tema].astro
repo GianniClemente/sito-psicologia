@@ -3,23 +3,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import gemma from '../../data/gemma-4-12b-qat.json';
 import inkling from '../../data/inkling-2-mini.json';
 import piccolo from '../../data/gemma-4-e2b.json';
+import g31 from '../../data/gemma-4-31b.json';
 import liquid from '../../data/lfm2-5-24b-a2b.json';
 import prove from '../../data/prove-ai.json';
 export function getStaticPaths() {
   return prove.map((q,i)=>({params:{tema:q.slug},props:{q,i}}));
 }
 const {q,i}=Astro.props;
+const large=g31.find(v=>v.slug===q.slug)!;
 const lfm=liquid.find(v=>v.slug===q.slug)!;
 const e2b=piccolo.find(v=>v.slug===q.slug)!;
 const ink=inkling.find(v=>v.slug===q.slug)!;
 const g=gemma.find(v=>v.slug===q.slug)!;
 ---
-<BaseLayout title={q.title+' · Risposte dei modelli | Dott. Gianni Clemente'} description={'Domanda integrale su '+q.title+' ed esito della prova locale con Qwen4 35B A3B, Gemma 4 12B QAT, Inkling 2 Mini, Gemma 4 E2B e LFM2.5-24B-A2B.'} canonical={'/ai-locale-psicoanalisi/'+q.slug+'/'}>
+<BaseLayout title={q.title+' · Risposte dei modelli | Dott. Gianni Clemente'} description={'Domanda integrale su '+q.title+' ed esito della prova locale con Qwen4 35B A3B, Gemma 4 12B QAT, Inkling 2 Mini, Gemma 4 E2B, LFM2.5-24B-A2B e Gemma 4 31B.'} canonical={'/ai-locale-psicoanalisi/'+q.slug+'/'}>
 <section class="article-hero"><div class="container">
 <div class="breadcrumb"><a href="/">Home</a> · <a href="/ai-locale-psicoanalisi/">AI locale e psicoanalisi</a></div>
 <div class="eyebrow">Archivio · Domanda {i+1} di 10</div><h1>{q.title}</h1></div></section>
 <div class="article-shell">
-<p>Vai alla risposta di <a href="#qwen-4">Qwen4 35B A3B</a> · <a href="#gemma-4">Gemma 4 12B QAT</a> · <a href="#inkling-2-mini">Inkling 2 Mini</a> · <a href="#gemma-4-e2b">Gemma 4 E2B</a> · <a href="#lfm2-5">LFM2.5-24B-A2B</a></p>
+<p>Vai alla risposta di <a href="#qwen-4">Qwen4 35B A3B</a> · <a href="#gemma-4">Gemma 4 12B QAT</a> · <a href="#inkling-2-mini">Inkling 2 Mini</a> · <a href="#gemma-4-e2b">Gemma 4 E2B</a> · <a href="#lfm2-5">LFM2.5-24B-A2B</a> · <a href="#gemma-4-31b">Gemma 4 31B</a></p>
 <h2>La domanda inviata a ogni modello</h2>
 {q.prompt.split('\n\n').map(p=><p>{p}</p>)}
 <h2 id="qwen-4">Qwen4 35B A3B</h2>
@@ -49,6 +51,11 @@ const g=gemma.find(v=>v.slug===q.slug)!;
 <p><em>Trascrizione integrale in formato originale. Le affermazioni e i riferimenti bibliografici del modello possono contenere errori.</em></p>
 <div class="trascrizione">{lfm.answer}</div>
 <p><a href={'/ai-locale-psicoanalisi/lfm2-5-24b-a2b/#d'+(i+1)}>Leggi il commento alla risposta di LFM2.5</a> · <a href="#qwen-4">Qwen</a> · <a href="#gemma-4">Gemma 12B</a> · <a href="#inkling-2-mini">Inkling</a> · <a href="#gemma-4-e2b">Gemma E2B</a></p>
+<h2 id="gemma-4-31b">Gemma 4 31B</h2>
+<p><strong>{large.words} parole · {large.tokens} token generati · {large.seconds.toFixed(1).replace('.',',')} s · {large.speed.toFixed(2).replace('.',',')} token/s</strong></p>
+<p><em>Trascrizione integrale in formato originale. Le affermazioni e i riferimenti bibliografici del modello possono contenere errori.</em></p>
+<div class="trascrizione">{large.answer}</div>
+<p><a href={'/ai-locale-psicoanalisi/gemma-4-31b/#d'+(i+1)}>Leggi il commento alla risposta di Gemma 4 31B</a> · <a href="#qwen-4">Qwen</a> · <a href="#gemma-4">Gemma 12B</a> · <a href="#inkling-2-mini">Inkling</a> · <a href="#gemma-4-e2b">Gemma E2B</a></p>
 <p>{i>0 && <a href={'/ai-locale-psicoanalisi/'+prove[i-1].slug+'/'}>← Precedente</a>} · <a href="/ai-locale-psicoanalisi/#domande">Tutte le domande</a> · {i<9 && <a href={'/ai-locale-psicoanalisi/'+prove[i+1].slug+'/'}>Successiva →</a>}</p>
 </div></BaseLayout>
 <style>h2[id]{scroll-margin-top:8rem}.trascrizione{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;border-left:3px solid #56877c;padding:0 1.2rem;margin:2rem 0}</style>
