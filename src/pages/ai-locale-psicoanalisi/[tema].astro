@@ -22,6 +22,7 @@ const g=gemma.find(v=>v.slug===q.slug)!;
 <div class="eyebrow">Archivio · Domanda {i+1} di 10</div><h1>{q.title}</h1></div></section>
 <div class="article-shell">
 <p><a href={'/ai-locale-psicoanalisi/sintesi/#d'+(i+1)}>Classifica e tempi per questa domanda</a></p>
+{q.slug === 'ferenczi' && <p>Approfondimento · <a href="/ai-locale-psicoanalisi/quando-l-intelligenza-artificiale-confonde-le-lingue/">Quando l’intelligenza artificiale confonde le lingue</a></p>}
 <p>Vai alla risposta di <a href="#qwen-4">Qwen4 35B A3B</a> · <a href="#gemma-4">Gemma 4 12B QAT</a> · <a href="#inkling-2-mini">Inkling 2 Mini</a> · <a href="#gemma-4-e2b">Gemma 4 E2B</a> · <a href="#lfm2-5">LFM2.5-24B-A2B</a> · <a href="#gemma-4-31b">Gemma 4 31B</a></p>
 <h2>La domanda inviata a ogni modello</h2>
 {q.prompt.split('\n\n').map(p=><p>{p}</p>)}
