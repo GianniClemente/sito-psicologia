@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Come valutiamo le conoscenze psicoanalitiche delle AI locali | Dott. Gianni Clemente" description="Dieci domande identiche per ogni modello, una conversazione nuova per ogni prova e una verifica dei testi affidata a una seconda intelligenza artificiale." canonical="/ai-locale-psicoanalisi/metodo/">
+<section class="article-hero"><div class="container">
+<div class="breadcrumb"><a href="/">Home</a> · <a href="/ai-locale-psicoanalisi/">AI locale e psicoanalisi</a></div>
+<div class="eyebrow">Serie 01 · Conoscenze senza fonti esterne</div>
+<h1>Come valutiamo le conoscenze psicoanalitiche delle AI locali</h1><p class="lead">Dieci domande identiche per ogni modello, una conversazione nuova per ogni prova e una verifica dei testi affidata a una seconda intelligenza artificiale.</p></div></section>
+<div class="article-shell"><h2>Che cosa misura la prova</h2>
+<p>Immaginiamo di chiedere a uno studente perché Freud abbia avuto bisogno di una seconda topica. Ricordare i nomi delle tre istanze è un primo passo. Spiegare perché la resistenza di un paziente possa rimanere inconscia pur provenendo dall’Io è già un altro compito. Le consegne chiedono entrambe le cose, lasciando al modello la scelta degli argomenti da sviluppare.</p>
+<p>La serie osserva ciò che un modello riesce a produrre in italiano, in una determinata configurazione, senza esempi risolti o fonti fornite al momento della domanda. Non permette di ricostruire il materiale di addestramento né di misurare una competenza clinica.</p>
+<h2>Chi conduce le prove e chi firma l’audit</h2>
+<p>Il dott. Gianni Clemente ha ideato il progetto, scelto gli argomenti e condotto le prove sul proprio computer. Le domande e il programma Python sono stati sviluppati con ChatGPT. I testi nell’archivio sono generati dai modelli locali.</p>
+<p><strong>L’audit delle risposte, il confronto con le fonti, la sintesi dei dati e la redazione degli articoli sono svolti da ChatGPT di OpenAI, un’AI di frontiera basata su GPT-6.</strong> L’elaborazione locale riguarda la generazione delle risposte. Per la revisione i risultati sono stati poi forniti a ChatGPT. Anche il revisore può sbagliare e condividere i pregiudizi del modello esaminato. L’archivio consente perciò di controllare direttamente ogni giudizio.</p>
+<p>Il programma produce anche una copia con codici anonimi. Nel primo audit era già nota l’identità di Qwen. La valutazione è quindi in aperto e manca un secondo valutatore indipendente.</p>
+<h2>Il computer e l’ambiente di prova</h2>
+<ul><li>Mini PC EliteMini UM 890 Pro, Micro Computer (HK) Tech Limited.</li><li>AMD Ryzen 9 PRO 8945HS con grafica integrata Radeon 780M, 16 processori logici rilevati.</li><li>64 GiB di memoria complessiva, dei quali 16 riservati alla grafica come VRAM condivisa.</li><li>LM Studio con server locale e programma Python avviato da Visual Studio Code. Il modello viene caricato prima del test.</li></ul>
+<h2>Come si esegue una serie</h2>
+<ol><li>Si seleziona l’istanza caricata in LM Studio. Si registrano identificativo, variante, quantizzazione e configurazione disponibile. Per Qwen il contesto è di 8.192 token.</li>
+<li>Per ogni domanda il programma invia una nuova richiesta a <code>/api/v1/chat</code> con un solo testo, senza identificativo della risposta precedente, con <code>store=false</code> e lista delle integrazioni vuota. Nessun allegato, ricerca web, archivio documentale o istruzione di sistema aggiunta dal programma. Rimane il formato di conversazione proprio del modello.</li>
+<li>La temperatura è 0,2 e il parametro top_p è 0,95. Il ragionamento segue le impostazioni predefinite del modello. Il programma non fissa un seme casuale. Ripetendo una prova si potrebbero ottenere testi diversi.</li>
+<li>Si richiedono circa 500 parole per un lettore colto, un linguaggio rigoroso e una dichiarazione delle eventuali incertezze. La consegna integrale è pubblicata per ciascun tema nell’<a href="/ai-locale-psicoanalisi/#domande">archivio delle dieci domande</a>.</li>
+<li>La prima generazione ha un limite di 4.096 token, ragionamento compreso. Se il limite viene raggiunto e il contesto è almeno 8.192, si riparte dalla stessa domanda con 7.168 token. Se anche il recupero fallisce, la prova rimane in sospeso e si prosegue. I testi recuperati vanno distinti da quelli completati al primo tentativo.</li></ol>
+<h2>Una modifica durante la prima raccolta</h2>
+<p>La prova manuale iniziale, svolta mantenendo aperta la stessa chat, è stata esclusa. Durante la prima serie automatica il programma si fermava in assenza del messaggio finale. Per questo la quinta domanda a Qwen è stata provata due volte a 4.096 token prima di introdurre il recupero automatico. Il terzo tentativo ha utilizzato il limite maggiore. I tre tentativi riguardano un’unica domanda.</p>
+<h2>Come leggere i numeri</h2>
+<p>Il tempo trascorso va dall’invio alla ricezione completa della risposta e comprende l’elaborazione del prompt. Il tempo al primo token è una misura distinta. I token di ragionamento sono già inclusi nell’uscita totale. Il numero di parole deriva dalla separazione del testo per spazi bianchi, compresi titoli ed eventuali segni di formattazione. I tokenizzatori dei modelli possono differire.</p>
+<p>Ogni prova viene salvata in JSON. La copia pubblica riproduce il messaggio finale, compresi refusi e marcatori di formattazione. Sono esclusi i passaggi preliminari del modello e i dati tecnici estranei all’analisi. Un tentativo senza risposta completa pesa sul tasso di completamento. La competenza su quel tema rimane indeterminata.</p>
+<h2>Come si valuta una spiegazione</h2>
+<p>Per ciascun testo si cerca un passaggio riuscito e si verifica dove l’argomentazione si indebolisce. Si distinguono omissioni dovute alla sintesi, errori concettuali, attribuzioni storiche, precisione dei termini e qualità dell’italiano. Un’affermazione senza fonte resta da verificare finché non si dispone di elementi per correggerla. Le verifiche bibliografiche sono mirate, non esaustive.</p>
+<p>La qualità teorica, il completamento e il costo in tempo e token vengono riferiti separatamente. Una sola risposta per tema, la versione del motore non registrata e le possibili differenze tra configurazioni limitano la generalizzabilità dei confronti.</p>
+<p><a href="https://lmstudio.ai/docs/developer/rest/chat">Documentazione dell’API di LM Studio</a> · <a href="/ai-locale-psicoanalisi/qwen-4/">Leggi il primo audit su Qwen4</a></p></div></BaseLayout>
