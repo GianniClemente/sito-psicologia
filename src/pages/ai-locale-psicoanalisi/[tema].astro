@@ -1,16 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import gemma from '../../data/gemma-4-12b-qat.json';
 import prove from '../../data/prove-ai.json';
 export function getStaticPaths() {
   return prove.map((q,i)=>({params:{tema:q.slug},props:{q,i}}));
 }
 const {q,i}=Astro.props;
+const g=gemma.find(v=>v.slug===q.slug)!;
 ---
-<BaseLayout title={q.title+' · Risposte dei modelli | Dott. Gianni Clemente'} description={'Domanda integrale su '+q.title+' ed esito della prova locale con Qwen4 35B A3B.'} canonical={'/ai-locale-psicoanalisi/'+q.slug+'/'}>
+<BaseLayout title={q.title+' · Risposte dei modelli | Dott. Gianni Clemente'} description={'Domanda integrale su '+q.title+' ed esito della prova locale con Qwen4 35B A3B e Gemma 4 12B QAT.'} canonical={'/ai-locale-psicoanalisi/'+q.slug+'/'}>
 <section class="article-hero"><div class="container">
 <div class="breadcrumb"><a href="/">Home</a> · <a href="/ai-locale-psicoanalisi/">AI locale e psicoanalisi</a></div>
 <div class="eyebrow">Archivio · Domanda {i+1} di 10</div><h1>{q.title}</h1></div></section>
 <div class="article-shell">
+<p>Vai alla risposta di <a href="#qwen-4">Qwen4 35B A3B</a> · <a href="#gemma-4">Gemma 4 12B QAT</a></p>
 <h2>La domanda inviata a ogni modello</h2>
 {q.prompt.split('\n\n').map(p=><p>{p}</p>)}
 <h2 id="qwen-4">Qwen4 35B A3B</h2>
@@ -18,6 +21,11 @@ const {q,i}=Astro.props;
 <p><em>Trascrizione integrale in formato originale. Le affermazioni e i riferimenti bibliografici del modello possono contenere errori.</em></p>
 <div class="trascrizione">{q.answer}</div></section> : <p>Tre tentativi incompleti. Il modello ha raggiunto due volte il limite di 4.096 token e una volta quello di 7.168. Non è disponibile una risposta finale completa da pubblicare.</p>}
 <p><a href={'/ai-locale-psicoanalisi/qwen-4/#d'+(i+1)}>Leggi il commento a questa prova</a> · <a href="/ai-locale-psicoanalisi/metodo/">Metodo</a></p>
+<h2 id="gemma-4">Gemma 4 12B QAT</h2>
+<p><strong>{g.words} parole · {g.tokens} token generati · {g.seconds.toFixed(1).replace('.',',')} s</strong></p>
+<p><em>Trascrizione integrale in formato originale. Le affermazioni e i riferimenti bibliografici del modello possono contenere errori.</em></p>
+<div class="trascrizione">{g.answer}</div>
+<p><a href={'/ai-locale-psicoanalisi/gemma-4-12b-qat/#d'+(i+1)}>Leggi il commento alla risposta di Gemma</a> · <a href="#qwen-4">Torna a Qwen</a></p>
 <p>{i>0 && <a href={'/ai-locale-psicoanalisi/'+prove[i-1].slug+'/'}>← Precedente</a>} · <a href="/ai-locale-psicoanalisi/#domande">Tutte le domande</a> · {i<9 && <a href={'/ai-locale-psicoanalisi/'+prove[i+1].slug+'/'}>Successiva →</a>}</p>
 </div></BaseLayout>
-<style>.trascrizione{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;border-left:3px solid #56877c;padding:0 1.2rem;margin:2rem 0}</style>
+<style>h2[id]{scroll-margin-top:8rem}.trascrizione{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;border-left:3px solid #56877c;padding:0 1.2rem;margin:2rem 0}</style>
