@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/wiki.css';
+---
+<BaseLayout title="Wiki Knowledge Base di psicologia e psicoanalisi | Dott. Gianni Clemente" description="Archivio di conoscenza dedicato a libri, autori e concetti di psicologia e psicoanalisi, con relazioni semantiche, fonti e schede in Markdown.">
+  <section class="wiki-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> · Wiki Knowledge Base</div>
+      <h1>Wiki Knowledge Base</h1>
+      <p class="lead wiki-intro">Un archivio di studio dedicato ai libri, agli autori e ai concetti della psicologia e della psicoanalisi.</p>
+      <p class="wiki-intro">A differenza degli articoli divulgativi, le schede di questa sezione organizzano le conoscenze in nodi, relazioni esplicite e riferimenti alle fonti. Si possono leggere e navigare sul sito oppure scaricare in formato Markdown per utilizzarle nei propri strumenti di studio, anche con modelli linguistici locali.</p>
+    </div>
+  </section>
+  <section class="wiki-catalog">
+    <div class="container">
+      <h2>Autori e opere</h2>
+      <article class="card wiki-book-card">
+        <div class="meta">Alfred Adler · Psicologia Individuale</div>
+        <h3><a href="/wiki-knowledge-base/alfred-adler/il-temperamento-nervoso/">Il temperamento nervoso</a></h3>
+        <p>Nove schede di lettura, con 202 concetti, 38 casi e osservazioni riportate, relazioni semantiche e rimandi tra capitoli.</p>
+        <a class="button" href="/wiki-knowledge-base/alfred-adler/il-temperamento-nervoso/">Esplora la knowledge base</a>
+        <p><a href="/alfred-adler/">Leggi anche gli articoli su Alfred Adler →</a></p>
+      </article>
+      <div class="callout wiki-intro"><strong>Nota metodologica.</strong> Le schede distinguono le tesi storiche degli autori dalle interpretazioni editoriali e dai fatti verificati. Non costituiscono strumenti diagnostici o indicazioni terapeutiche.</div>
+    </div>
+  </section>
+</BaseLayout>

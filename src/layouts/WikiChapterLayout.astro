@@ -1,0 +1,39 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import chapters from '../data/adler-wiki.json';
+import '../styles/wiki.css';
+
+const {frontmatter} = Astro.props;
+const n = Number(frontmatter.number);
+const current = chapters[n - 1];
+const book = '/wiki-knowledge-base/alfred-adler/il-temperamento-nervoso/';
+const sections = ['Identità e uso della fonte','Mappa della conoscenza','Sintesi del modello','Enciclopedia dei concetti','Relazioni semantiche','Casi e osservazioni riportate','Metodo interpretativo storico','Confronti teorici','Limiti ed epistemologia',"Domande di verifica per l’uso con un LLM",'Indice della fonte'];
+---
+<BaseLayout title={frontmatter.title + ' | Wiki Knowledge Base'} description={frontmatter.description}>
+  <div class="container wiki-container">
+    <div class="breadcrumb wiki-breadcrumb"><a href="/">Home</a> · <a href="/wiki-knowledge-base/">Wiki Knowledge Base</a> · <a href={book}>Il temperamento nervoso</a></div>
+    <div class="wiki-reading">
+      <aside class="wiki-sidebar" aria-label="Navigazione della scheda">
+        <a class="wiki-back" href={book}>← Indice del libro</a>
+        <p><strong>Capitoli</strong></p>
+        <div class="wiki-chapters">
+          {chapters.map(c => <a href={c.href} aria-current={c.number === n ? 'page' : undefined}>{c.number}</a>)}
+        </div>
+        <details open>
+          <summary>In questa scheda</summary>
+          <ol class="wiki-toc">{sections.map((s,i) => <li><a href={'#sezione-'+(i+1)}>{s}</a></li>)}</ol>
+        </details>
+        <a class="wiki-download" href={current.download} download>Scarica il Markdown originale ↓</a>
+      </aside>
+      <article class="article-shell wiki-content">
+        <div class="wiki-source-meta">Alfred Adler · Pagine a stampa: {current.pages}</div>
+        <slot />
+        <nav class="wiki-pagination" aria-label="Capitoli adiacenti">
+          {n > 1 && <a href={chapters[n-2].href}>← Capitolo {n-1}</a>}
+          <a href={book}>Indice del libro</a>
+          {n < chapters.length && <a href={chapters[n].href}>Capitolo {n+1} →</a>}
+        </nav>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

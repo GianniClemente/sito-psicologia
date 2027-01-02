@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import chapters from '../../../../data/adler-wiki.json';
+import '../../../../styles/wiki.css';
+---
+<BaseLayout title="Il temperamento nervoso di Alfred Adler | Wiki Knowledge Base" description="Nove capitoli di Il temperamento nervoso: indice dei concetti, relazioni semantiche, casi, fonti e Markdown originali.">
+  <section class="wiki-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> · <a href="/wiki-knowledge-base/">Wiki Knowledge Base</a> · Alfred Adler</div>
+      <div class="eyebrow">Alfred Adler · Psicologia Individuale</div>
+      <h1>Il temperamento nervoso</h1>
+      <p class="lead wiki-intro">Nove capitoli organizzati come una rete di conoscenze: concetti con identificativi stabili, casi clinici storici, relazioni semantiche e riferimenti puntuali alle pagine dell’opera.</p>
+      <p><a href="#indice-concetti" class="button">Cerca un concetto</a> <a class="wiki-back" href="/alfred-adler/">Articoli su Alfred Adler →</a></p>
+    </div>
+  </section>
+  <section class="wiki-catalog">
+    <div class="container">
+      <h2>Capitoli</h2>
+      <ol class="wiki-list">
+        {chapters.map(c => <li class="card">
+          <div class="meta">Capitolo {c.number} · pp. {c.pages} · {c.concepts.length} concetti</div>
+          <h3><a href={c.href}>{c.title}</a></h3>
+          <p>{c.theme}</p>
+          <div class="wiki-actions"><a class="wiki-back" href={c.href}>Leggi la scheda →</a><a href={c.download} download class="wiki-back">Scarica Markdown ↓</a></div>
+        </li>)}
+      </ol>
+      <div id="indice-concetti" class="wiki-index">
+        <h2>Indice dei 202 concetti</h2>
+        <label for="wiki-search">Cerca per nome o identificativo</label>
+        <input id="wiki-search" class="wiki-search" type="search" placeholder="Es. inferiorità, C01" autocomplete="off" />
+        <p id="wiki-search-status" class="meta" aria-live="polite">202 concetti</p>
+        {chapters.map(c => <details class="wiki-concept-group">
+          <summary>Capitolo {c.number} · {c.concepts.length} concetti</summary>
+          <ul>{c.concepts.map(node => <li data-concept={node.id+' '+node.title}><a href={node.href}>{node.id} · {node.title}</a></li>)}</ul>
+        </details>)}
+      </div>
+      <div class="callout wiki-intro"><strong>Come leggere le schede.</strong> Le interpretazioni di Adler sono ricostruite nel loro contesto storico e non presentate come conoscenze cliniche scientificamente stabilite. Le citazioni e i rinvii seguono le pagine a stampa dei singoli estratti; l’edizione non è identificata con certezza.</div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#wiki-search');
+  const status = document.querySelector('#wiki-search-status');
+  const groups = document.querySelectorAll<HTMLDetailsElement>('.wiki-concept-group');
+  const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  input?.addEventListener('input', () => {
+    const query = normalize(input.value);
+    let count = 0;
+    groups.forEach(group => {
+      let matches = 0;
+      group.querySelectorAll<HTMLElement>('[data-concept]').forEach(item => {
+        const match = normalize(item.dataset.concept || '').includes(query);
+        item.hidden = !match;
+        if (match) matches++;
+      });
+      group.hidden = matches === 0;
+      group.open = !!query && matches > 0;
+      count += matches;
+    });
+    if (status) status.textContent = count + (count === 1 ? ' concetto' : ' concetti');
+  });
+</script>
